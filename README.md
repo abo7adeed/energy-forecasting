@@ -133,11 +133,26 @@ Anomaly screening over the same 17,879 hours:
 | wind | 24 | 88 | 2 |
 | load | 180 | 88 | 54 |
 
-The public series is already quality controlled, so the flags are few and mostly genuine
-events: 30 hours of solar output while the sun was below the horizon, 666 hours far from the
-four-week expectation, and a handful of stuck values. The two detectors agree little, which
-is itself the useful finding: IsolationForest flags "unusual" without a reason, and on this
-data the reasons matter more than the flag.
+The public series is already quality controlled, so the flags are few, and reading them is
+more useful than counting them:
+
+- **Load, 180 hours:** almost all of it is 24 and 25 December, when demand collapses against
+a weekday-hour expectation. The detector is right that the hours are unusual and wrong about
+the cause: it has no holiday calendar, so Christmas looks like an anomaly instead of a known
+pattern. Adding holidays to the expectation is the fix.
+- **Wind, 24 hours:** one storm on 15 September 2025, where output ran at 38.9 GW against a
+four-week expectation of 8.0 GW. A real event, correctly flagged.
+- **Solar, 492 hours:** 30 hours of reported output while the sun was more than 5 degrees
+below the horizon, all between 268 MW and 1,149 MW, which is 0.5% to 2% of peak. That is
+twilight spillover in the published estimate rather than a fault, and exactly the kind of
+thing a plant-level check would want to see. The other 462 hours are far from the four-week
+expectation and cluster in February to April, when a four-week-old median is a poor
+expectation because the days are lengthening fast. That is the known weakness of the rule,
+and it is why the relative-deviation condition exists at all.
+
+The two detectors agree little (27 hours out of 492 and 88 on solar), which is itself the
+useful finding: IsolationForest flags "unusual" without a reason, and on this data the
+reasons matter more than the flag.
 
 ![Anomaly screening, solar](results/figures/fig_anomalies_solar.png)
 
