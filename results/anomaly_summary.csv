@@ -1,0 +1,4 @@
+target,rule_flags,isolation_forest_flags,agreement,hours
+solar,492,88,27,17879
+wind,24,88,2,17879
+load,180,88,54,17879
